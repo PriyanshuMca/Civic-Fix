@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Citizen Dashboard — CivicFix AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <a href="index.html" class="logo">
+        <div class="logo-icon"><i class="fa-solid fa-city"></i></div>
+        <span>CivicFix <span class="text-gradient">AI</span></span>
+      </a>
+
+      <nav class="sidebar-nav">
+        <a href="map.html" class="sidebar-link"><i class="fa-solid fa-map-location-dot"></i><span>Map &amp; Analytics</span></a>
+        <a href="citizen-dashboard.html" class="sidebar-link active">
+          <i class="fa-solid fa-gauge-high"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="report-issue.html" class="sidebar-link">
+          <i class="fa-solid fa-circle-plus"></i>
+          <span>Report New Issue</span>
+        </a>
+        <a href="track-complaint.html" class="sidebar-link">
+          <i class="fa-solid fa-route"></i>
+          <span>Track Complaint</span>
+        </a>
+        <a href="admin-dashboard.html" class="sidebar-link">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span>Authority View</span>
+        </a>
+        <a href="index.html" class="sidebar-link">
+          <i class="fa-solid fa-house"></i>
+          <span>Landing Page</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-user">
+        <h4 id="userNameDisplay">Aarav Sharma</h4>
+        <span id="userWardDisplay">Citizen • Ward 08</span>
+      </div>
+
+      <button type="button" class="btn btn-glass btn-sm logout-btn" style="width: 100%;">
+        <i class="fa-solid fa-right-from-bracket"></i> Log Out
+      </button>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-workspace">
+      <div class="workspace-header">
+        <div style="display: flex; align-items: center; gap: 14px;">
+          <button type="button" class="mobile-sidebar-btn" id="sidebarToggle" aria-label="Toggle Sidebar">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div class="workspace-title">
+            <h1>Welcome back, <span class="text-gradient" id="welcomeFirstName">Aarav</span></h1>
+            <p>Monitor your civic reports, track municipal progress, and submit new issues.</p>
+          </div>
+        </div>
+
+        <a href="report-issue.html" class="btn btn-primary">
+          <i class="fa-solid fa-camera"></i>
+          <span>Report New Issue</span>
+        </a>
+      </div>
+
+      <!-- KPI Summary Cards -->
+      <section class="kpi-grid">
+        <div class="glass-card kpi-card">
+          <div class="kpi-info">
+            <span>Total Submitted</span>
+            <h3 id="statTotal">0</h3>
+          </div>
+          <div class="kpi-icon kpi-blue"><i class="fa-solid fa-folder-open"></i></div>
+        </div>
+
+        <div class="glass-card kpi-card">
+          <div class="kpi-info">
+            <span>Pending Verification</span>
+            <h3 id="statPending">0</h3>
+          </div>
+          <div class="kpi-icon kpi-amber"><i class="fa-solid fa-hourglass-half"></i></div>
+        </div>
+
+        <div class="glass-card kpi-card">
+          <div class="kpi-info">
+            <span>In Progress</span>
+            <h3 id="statProgress">0</h3>
+          </div>
+          <div class="kpi-icon kpi-cyan"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+        </div>
+
+        <div class="glass-card kpi-card">
+          <div class="kpi-info">
+            <span>Resolved</span>
+            <h3 id="statResolved">0</h3>
+          </div>
+          <div class="kpi-icon kpi-green"><i class="fa-solid fa-circle-check"></i></div>
+        </div>
+      </section>
+
+      <!-- Complaint History Table -->
+      <section class="glass-card panel-card">
+        <div class="panel-header">
+          <h2>My Complaint History</h2>
+          <div class="filter-bar">
+            <input
+              type="text"
+              id="citizenSearchInput"
+              class="form-control no-icon"
+              placeholder="Search ID, category, location..."
+            />
+            <select id="citizenStatusFilter" class="form-control no-icon">
+              <option value="All">All Statuses</option>
+              <option value="Pending">Pending</option>
+              <option value="Assigned">Assigned</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Resolved">Resolved</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Complaint ID</th>
+                <th>Issue &amp; Category</th>
+                <th>Location</th>
+                <th>Submitted</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="citizenComplaintsBody"></tbody>
+          </table>
+        </div>
+
+        <div id="citizenEmptyState" class="empty-state" style="display: none;">
+          <i class="fa-solid fa-clipboard-check"></i>
+          <h3>No matching complaints found</h3>
+          <p>Try adjusting your search filters or report a new civic issue.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Complaint Details Modal -->
+  <div class="modal-backdrop" id="detailModal">
+    <div class="glass-card modal-box">
+      <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close Modal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <span class="ticket-id" id="modalTicketId">CF-2026-101</span>
+      <h2 id="modalTitle" style="margin: 6px 0 8px;">Issue Title</h2>
+      <div id="modalStatusBadge"></div>
+
+      <img id="modalImage" class="modal-image" src="" alt="Reported civic issue" />
+
+      <p style="color: var(--text-muted); font-size: 0.94rem; margin-bottom: 14px;" id="modalDescription"></p>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 0.88rem; background: rgba(11,16,32,0.55); padding: 14px; border-radius: 10px;">
+        <div><strong style="color: var(--text-muted);">Category:</strong> <span id="modalCategory"></span></div>
+        <div><strong style="color: var(--text-muted);">Department:</strong> <span id="modalDepartment"></span></div>
+        <div><strong style="color: var(--text-muted);">Location:</strong> <span id="modalLocation"></span></div>
+        <div><strong style="color: var(--text-muted);">Reported On:</strong> <span id="modalDate"></span></div>
+      </div>
+
+      <h4 style="margin-top: 20px; font-size: 1rem;">Resolution Progress Timeline</h4>
+      <div class="mini-timeline" id="modalTimeline"></div>
+
+      <div style="margin-top: 22px; display: flex; justify-content: flex-end; gap: 12px;">
+        <a id="modalTrackLink" href="track-complaint.html" class="btn btn-primary btn-sm">
+          Open Full Tracker <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

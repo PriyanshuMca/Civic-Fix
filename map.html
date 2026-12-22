@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Civic Map and Analytics — CivicFix AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+  <style>
+    .admin-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .analytics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 0.9fr;
+      gap: 22px;
+      margin-bottom: 28px;
+    }
+
+    .chart-box {
+      position: relative;
+      height: 250px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 1200px) {
+      .admin-kpi-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .analytics-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .admin-kpi-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <a href="index.html" class="logo">
+        <div class="logo-icon"><i class="fa-solid fa-city"></i></div>
+        <span>CivicFix <span class="text-gradient">AI</span></span>
+      </a>
+
+      <nav class="sidebar-nav">
+        <a href="map.html" class="sidebar-link active"><i class="fa-solid fa-map-location-dot"></i><span>Map &amp; Analytics</span></a>
+        <a href="admin-dashboard.html" class="sidebar-link">
+          <i class="fa-solid fa-building-shield"></i>
+          <span>Command Console</span>
+        </a>
+        <a href="track-complaint.html" class="sidebar-link">
+          <i class="fa-solid fa-route"></i>
+          <span>Ticket Lookup</span>
+        </a>
+        <a href="citizen-dashboard.html" class="sidebar-link">
+          <i class="fa-solid fa-user"></i>
+          <span>Citizen Portal</span>
+        </a>
+        <a href="index.html" class="sidebar-link">
+          <i class="fa-solid fa-house"></i>
+          <span>Landing Page</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-user">
+        <h4 id="adminNameDisplay">Officer Vikram Rathore</h4>
+        <span>Municipal Authority</span>
+      </div>
+
+      <button type="button" class="btn btn-glass btn-sm logout-btn" style="width: 100%;">
+        <i class="fa-solid fa-right-from-bracket"></i> Log Out
+      </button>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-workspace">
+      <div class="workspace-header">
+        <div style="display:flex; align-items:center; gap:14px;">
+          <button type="button" class="mobile-sidebar-btn" id="sidebarToggle" aria-label="Toggle Sidebar"><i class="fa-solid fa-bars"></i></button>
+          <div class="workspace-title"><h1>Civic Map and Analytics</h1><p>See where problems are and how fast they get fixed.</p></div>
+        </div>
+      </div>
+      <section class="glass-card panel-card">
+        <div class="filter-bar" style="margin-bottom:14px;">
+          <select id="mapCategory" class="form-control no-icon" aria-label="Category"><option value="All">All Categories</option></select>
+          <select id="mapStatus" class="form-control no-icon" aria-label="Status"><option value="All">All Statuses</option></select>
+        </div>
+        <div id="civicMap" style="height:min(520px,70vh); border-radius:12px; z-index:0; color:#111;"></div>
+        <p id="mapNote" style="margin-top:10px; color:var(--text-muted);"></p>
+      </section>
+      <section class="analytics-grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));">
+        <div class="glass-card panel-card"><h2>Ward-wise complaints</h2><div class="chart-box"><canvas id="wardChart"></canvas></div></div>
+        <div class="glass-card panel-card"><h2>Category-wise complaints</h2><div class="chart-box"><canvas id="catChart"></canvas></div></div>
+      </section>
+      <section class="glass-card panel-card">
+        <h2>Average resolution time: <span id="avgTime"></span></h2>
+        <div class="table-responsive"><table class="data-table"><thead><tr><th>Category</th><th>Average time</th><th>Resolved count</th></tr></thead><tbody id="timeBody"></tbody></table></div>
+      </section>
+      <section class="glass-card panel-card"><h2>Recurring problem areas</h2><ul id="recurring" style="padding-left:20px;"></ul></section>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.heat/0.2.0/leaflet-heat.js"></script>
+<script src="js/main.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/geo.js"></script>
+<script src="js/map-analytics.js"></script>
+</body>
+</html>

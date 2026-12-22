@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account — CivicFix AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <header class="navbar scrolled">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon"><i class="fa-solid fa-city"></i></div>
+        <span>CivicFix <span class="text-gradient">AI</span></span>
+      </a>
+      <a href="login.html" class="btn btn-glass btn-sm">Sign In</a>
+    </div>
+  </header>
+
+  <main class="auth-wrapper">
+    <div class="glass-card auth-card">
+      <div class="auth-header">
+        <h1>Join <span class="text-gradient">CivicFix AI</span></h1>
+        <p>Register as a citizen or municipal department officer</p>
+      </div>
+
+      <div class="role-tabs" role="tablist">
+        <button type="button" class="role-tab active" data-role="citizen">
+          <i class="fa-solid fa-user"></i> Citizen
+        </button>
+        <button type="button" class="role-tab" data-role="authority">
+          <i class="fa-solid fa-shield-halved"></i> Authority
+        </button>
+      </div>
+
+      <div id="authAlert" class="alert-box"></div>
+
+      <form id="registerForm">
+        <div class="form-group">
+          <label class="form-label" for="regName">Full Name</label>
+          <div class="input-wrap">
+            <i class="fa-solid fa-id-card"></i>
+            <input type="text" id="regName" class="form-control" placeholder="e.g., Ananya Verma" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="regEmail">Email Address</label>
+          <div class="input-wrap">
+            <i class="fa-solid fa-envelope"></i>
+            <input type="email" id="regEmail" class="form-control" placeholder="name@example.com" required />
+          </div>
+        </div>
+
+        <div class="form-group" id="wardGroup">
+          <label class="form-label" for="regWard">Neighborhood / Ward</label>
+          <div class="input-wrap">
+            <i class="fa-solid fa-location-dot"></i>
+            <input type="text" id="regWard" class="form-control" placeholder="e.g., Sector 14, Ward 08" />
+          </div>
+        </div>
+
+        <div class="form-group" id="deptGroup" style="display: none;">
+          <label class="form-label" for="regDept">Municipal Department</label>
+          <div class="input-wrap">
+            <i class="fa-solid fa-building"></i>
+            <select id="regDept" class="form-control">
+              <option value="Public Works & Roads">Public Works &amp; Roads</option>
+              <option value="Sanitation & Solid Waste">Sanitation &amp; Solid Waste</option>
+              <option value="Electrical & Street Lighting">Electrical &amp; Street Lighting</option>
+              <option value="Water Supply & Drainage">Water Supply &amp; Drainage</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="regPassword">Create Password</label>
+          <div class="input-wrap">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" id="regPassword" class="form-control" placeholder="Minimum 6 characters" required />
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 6px;">
+          <span>Create Account</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </form>
+
+      <p class="auth-footer">
+        Already registered? <a href="login.html">Sign in here</a>
+      </p>
+    </div>
+  </main>
+
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

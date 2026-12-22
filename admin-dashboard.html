@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Municipal Authority Console — CivicFix AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    .admin-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .analytics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 0.9fr;
+      gap: 22px;
+      margin-bottom: 28px;
+    }
+
+    .chart-box {
+      position: relative;
+      height: 250px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 1200px) {
+      .admin-kpi-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .analytics-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .admin-kpi-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <a href="index.html" class="logo">
+        <div class="logo-icon"><i class="fa-solid fa-city"></i></div>
+        <span>CivicFix <span class="text-gradient">AI</span></span>
+      </a>
+
+      <nav class="sidebar-nav">
+        <a href="map.html" class="sidebar-link"><i class="fa-solid fa-map-location-dot"></i><span>Map &amp; Analytics</span></a>
+        <a href="admin-dashboard.html" class="sidebar-link active">
+          <i class="fa-solid fa-building-shield"></i>
+          <span>Command Console</span>
+        </a>
+        <a href="track-complaint.html" class="sidebar-link">
+          <i class="fa-solid fa-route"></i>
+          <span>Ticket Lookup</span>
+        </a>
+        <a href="citizen-dashboard.html" class="sidebar-link">
+          <i class="fa-solid fa-user"></i>
+          <span>Citizen Portal</span>
+        </a>
+        <a href="index.html" class="sidebar-link">
+          <i class="fa-solid fa-house"></i>
+          <span>Landing Page</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-user">
+        <h4 id="adminNameDisplay">Officer Vikram Rathore</h4>
+        <span>Municipal Authority</span>
+      </div>
+
+      <button type="button" class="btn btn-glass btn-sm logout-btn" style="width: 100%;">
+        <i class="fa-solid fa-right-from-bracket"></i> Log Out
+      </button>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-workspace">
+      <div class="workspace-header">
+        <div style="display: flex; align-items: center; gap: 14px;">
+          <button type="button" class="mobile-sidebar-btn" id="sidebarToggle" aria-label="Toggle Sidebar">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div class="workspace-title">
+            <h1>Municipal <span class="text-gradient">Command Center</span></h1>
+            <p>Assign civic departments, update resolution lifecycles, and inspect citywide analytics.</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="adminToast" class="alert-box"></div>
+
+      <!-- 5 KPI Cards -->
+      <section class="admin-kpi-grid">
+        <div class="glass-card kpi-card">
+          <div class="kpi-info">
+            <span>Total Registered</span>
+            <h3 id="adminTotal">0</h3>
+          </div>
+          <div class="kpi-icon kpi-blue"><i class="fa-solid fa-layer-group"></i></div>
+        </div>
+
+        <div class="glass-card kpi-card">
+          <div class="kpi-info">
+            <span>Pending</span>
+            <h3 id="adminPending">0</h3>
+          </div>
+          <div class="kpi-icon kpi-amber"><i class="fa-solid fa-clock"></i></div>
+        </div>
+
+        <div class="glass-card kpi-card">
+          <div class="kpi-info">
+            <span>Assigned / Active</span>
+            <h3 id="adminAssigned">0</h3>
+          </div>
+          <div class="kpi-icon kpi-cyan"><i class="fa-solid fa-people-carry-box"></i></div>
+        </div>
+
+        <div class="glass-card kpi-card">
+          <div class="kpi-info">
+            <span>Resolved</span>
+            <h3 id="adminResolved">0</h3>
+          </div>
+          <div class="kpi-icon kpi-green"><i class="fa-solid fa-circle-check"></i></div>
+        </div>
+
+        <div class="glass-card kpi-card">
+          <div class="kpi-info">
+            <span>Rejected</span>
+            <h3 id="adminRejected">0</h3>
+          </div>
+          <div class="kpi-icon kpi-red"><i class="fa-solid fa-ban"></i></div>
+        </div>
+      </section>
+
+      <!-- Analytics Charts + Recent Activity -->
+      <section class="analytics-grid">
+        <div class="glass-card panel-card" style="margin-bottom: 0;">
+          <h2 style="font-size: 1.1rem;">Issue Category Distribution</h2>
+          <div class="chart-box">
+            <canvas id="categoryChart"></canvas>
+          </div>
+        </div>
+
+        <div class="glass-card panel-card" style="margin-bottom: 0;">
+          <h2 style="font-size: 1.1rem;">Area / Ward Complaint Volume</h2>
+          <div class="chart-box">
+            <canvas id="areaChart"></canvas>
+          </div>
+        </div>
+
+        <div class="glass-card panel-card" style="margin-bottom: 0;">
+          <h2 style="font-size: 1.1rem; margin-bottom: 10px;">Recent Activity Feed</h2>
+          <div id="recentActivityList"></div>
+        </div>
+      </section>
+
+      <!-- Department Assignment & Complaint Management Table -->
+      <section class="glass-card panel-card">
+        <div class="panel-header">
+          <h2>Department-Wise Complaint Queue</h2>
+          <div class="filter-bar">
+            <select id="adminCategoryFilter" class="form-control no-icon">
+              <option value="All">All Categories</option>
+              <option value="Road Damage & Potholes">Road Damage &amp; Potholes</option>
+              <option value="Garbage & Sanitation">Garbage &amp; Sanitation</option>
+              <option value="Broken Streetlights">Broken Streetlights</option>
+              <option value="Water Leakage">Water Leakage</option>
+              <option value="Waterlogging">Waterlogging</option>
+              <option value="Damaged Sidewalks & Drainage">Damaged Sidewalks &amp; Drainage</option>
+            </select>
+
+            <select id="adminStatusFilter" class="form-control no-icon">
+              <option value="All">All Statuses</option>
+              <option value="Pending">Pending</option>
+              <option value="Assigned">Assigned</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Resolved">Resolved</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+
+            <input type="date" id="adminDateFilter" class="form-control no-icon" />
+
+            <input
+              type="text"
+              id="adminLocationFilter"
+              class="form-control no-icon"
+              placeholder="Filter location or ID..."
+            />
+
+            <button type="button" id="resetFiltersBtn" class="btn btn-glass btn-sm">Reset</button>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Ticket ID</th>
+                <th>Issue &amp; Category</th>
+                <th>Location</th>
+                <th>Assigned Department</th>
+                <th>Lifecycle Status</th>
+                <th>Details</th>
+              </tr>
+            </thead>
+            <tbody id="adminComplaintsBody"></tbody>
+          </table>
+        </div>
+
+        <div id="adminEmptyState" class="empty-state" style="display: none;">
+          <i class="fa-solid fa-filter-circle-xmark"></i>
+          <h3>No complaints match the active filters</h3>
+          <p>Click Reset to restore the full municipal queue.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/complaints.js"></script>
+</body>
+</html>

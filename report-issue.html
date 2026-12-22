@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Report Civic Issue — CivicFix AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <style>
+    .report-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .upload-zone {
+      border: 2px dashed rgba(34, 211, 238, 0.35);
+      border-radius: var(--radius-md);
+      padding: 36px 24px;
+      text-align: center;
+      background: rgba(11, 16, 32, 0.55);
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+
+    .upload-zone:hover {
+      background: rgba(34, 211, 238, 0.08);
+      border-color: var(--accent-cyan);
+    }
+
+    .scan-box {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin-top: 18px;
+      border: 1px solid rgba(34, 211, 238, 0.4);
+    }
+
+    .scan-box img {
+      width: 100%;
+      height: 270px;
+      object-fit: cover;
+    }
+
+    .scan-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, transparent, #22D3EE, #3B82F6, transparent);
+      box-shadow: 0 0 18px #22D3EE;
+      top: 0;
+      display: none;
+    }
+
+    .scan-line.scanning {
+      display: block;
+      animation: laserSweep 1.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes laserSweep {
+      0% { top: 4%; }
+      100% { top: 94%; }
+    }
+
+    .scan-status-pill {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      background: rgba(11, 16, 32, 0.88);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(34, 211, 238, 0.4);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      color: var(--accent-cyan);
+      font-weight: 600;
+    }
+
+    .ai-output-card {
+      margin-top: 18px;
+      padding: 20px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.16), rgba(139, 92, 246, 0.16));
+      border: 1px solid rgba(34, 211, 238, 0.4);
+    }
+
+    .demo-disclaimer {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      background: rgba(11, 16, 32, 0.65);
+      padding: 6px 10px;
+      border-radius: 6px;
+      margin-top: 10px;
+    }
+
+    .sample-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 960px) {
+      .report-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+</head>
+<body>
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <a href="index.html" class="logo">
+        <div class="logo-icon"><i class="fa-solid fa-city"></i></div>
+        <span>CivicFix <span class="text-gradient">AI</span></span>
+      </a>
+
+      <nav class="sidebar-nav">
+        <a href="map.html" class="sidebar-link"><i class="fa-solid fa-map-location-dot"></i><span>Map &amp; Analytics</span></a>
+        <a href="citizen-dashboard.html" class="sidebar-link">
+          <i class="fa-solid fa-gauge-high"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="report-issue.html" class="sidebar-link active">
+          <i class="fa-solid fa-circle-plus"></i>
+          <span>Report New Issue</span>
+        </a>
+        <a href="track-complaint.html" class="sidebar-link">
+          <i class="fa-solid fa-route"></i>
+          <span>Track Complaint</span>
+        </a>
+        <a href="admin-dashboard.html" class="sidebar-link">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span>Authority View</span>
+        </a>
+        <a href="index.html" class="sidebar-link">
+          <i class="fa-solid fa-house"></i>
+          <span>Landing Page</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-user">
+        <h4 id="userNameDisplay">Aarav Sharma</h4>
+        <span id="userWardDisplay">Citizen • Ward 08</span>
+      </div>
+
+      <button type="button" class="btn btn-glass btn-sm logout-btn" style="width: 100%;">
+        <i class="fa-solid fa-right-from-bracket"></i> Log Out
+      </button>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-workspace">
+      <div class="workspace-header">
+        <div style="display: flex; align-items: center; gap: 14px;">
+          <button type="button" class="mobile-sidebar-btn" id="sidebarToggle" aria-label="Toggle Sidebar">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div class="workspace-title">
+            <h1>Report a <span class="text-gradient">Civic Issue</span></h1>
+            <p>Upload photographic evidence for instant AI triage and municipal routing.</p>
+          </div>
+        </div>
+        <a href="citizen-dashboard.html" class="btn btn-glass btn-sm">
+          <i class="fa-solid fa-arrow-left"></i> Back to Dashboard
+        </a>
+      </div>
+
+      <div id="reportAlert" class="alert-box"></div>
+
+      <div class="report-grid">
+        <!-- Left: Complaint Form -->
+        <section class="glass-card panel-card">
+          <h2 style="margin-bottom: 20px;">1. Complaint Details</h2>
+          <form id="reportIssueForm">
+            <div class="form-group">
+              <label class="form-label" for="issueTitle">Issue Title *</label>
+              <input
+                type="text"
+                id="issueTitle"
+                class="form-control no-icon"
+                placeholder="e.g., Deep pothole near Metro Pillar 42"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="issueCategory">Issue Category (AI-Suggested or Manual) *</label>
+              <select id="issueCategory" class="form-control no-icon">
+                <option value="Road Damage & Potholes">Road Damage &amp; Potholes</option>
+                <option value="Garbage & Sanitation">Garbage &amp; Sanitation</option>
+                <option value="Broken Streetlights">Broken Streetlights</option>
+                <option value="Water Leakage">Water Leakage</option>
+                <option value="Waterlogging">Waterlogging</option>
+                <option value="Damaged Sidewalks & Drainage">Damaged Sidewalks &amp; Drainage</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="issueLocation">Exact Location / Landmark *</label>
+              <div class="input-wrap">
+                <i class="fa-solid fa-location-dot"></i>
+                <input
+                  type="text"
+                  id="issueLocation"
+                  class="form-control"
+                  placeholder="e.g., Station Road, Sector 12, Ward 05"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <button type="button" id="gpsBtn" class="btn btn-glass btn-sm"><i class="fa-solid fa-location-crosshairs"></i> Use my GPS location</button>
+              <div id="pickerMap" style="height: 340px; margin: 10px 0; border-radius: 12px; z-index: 0;"></div>
+              <p id="gpsStatus" role="status" style="font-size: 0.84rem; color: var(--text-muted);">Use GPS or click the map to place a pin.</p>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="issueDescription">Detailed Description *</label>
+              <textarea
+                id="issueDescription"
+                rows="4"
+                class="form-control no-icon"
+                placeholder="Describe severity, traffic impact, or safety hazards..."
+                required
+              ></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">
+              <i class="fa-solid fa-paper-plane"></i>
+              <span>Submit Civic Complaint</span>
+            </button>
+          </form>
+        </section>
+
+        <!-- Right: AI Image Detection Studio -->
+        <section class="glass-card panel-card">
+          <h2 style="margin-bottom: 8px;">2. AI Visual Inspection</h2>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 18px;">
+            Upload an image of the issue or test with a sample civic photo below.
+          </p>
+
+          <input type="file" id="issueImageInput" accept="image/*" hidden />
+          <div class="upload-zone" id="uploadDropZone">
+            <i class="fa-solid fa-cloud-arrow-up" style="font-size: 2.2rem; color: var(--accent-cyan); margin-bottom: 10px;"></i>
+            <h4>Click to upload or drag &amp; drop photo</h4>
+            <p style="font-size: 0.84rem; color: var(--text-muted); margin-top: 4px;">
+              Supports JPG, PNG, WebP (Max 10MB)
+            </p>
+          </div>
+
+          <div class="sample-row">
+            <span style="font-size: 0.8rem; color: var(--text-muted); align-self: center;">Quick Demo Samples:</span>
+            <button
+              type="button"
+              class="btn btn-glass btn-sm sample-img-btn"
+              data-hint="pothole road damage"
+              data-url="https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?auto=format&fit=crop&w=800&q=80"
+            >
+              Pothole
+            </button>
+            <button
+              type="button"
+              class="btn btn-glass btn-sm sample-img-btn"
+              data-hint="garbage waste bin"
+              data-url="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=800&q=80"
+            >
+              Garbage
+            </button>
+            <button
+              type="button"
+              class="btn btn-glass btn-sm sample-img-btn"
+              data-hint="broken streetlight lamp"
+              data-url="https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=800&q=80"
+            >
+              Streetlight
+            </button>
+          </div>
+
+          <!-- Preview & Scanning Overlay -->
+          <div id="aiPreviewContainer" style="display: none;">
+            <div class="scan-box">
+              <img id="uploadedPreviewImg" src="" alt="Uploaded civic issue preview" />
+              <div class="scan-line" id="aiScanLine"></div>
+              <div class="scan-status-pill" id="aiScanStatus">Scanning...</div>
+            </div>
+
+            <div class="ai-output-card" id="aiResultCard" style="display: none;">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+                <div>
+                  <span style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent-cyan); font-weight: 700;">
+                    Predicted Issue Category
+                  </span>
+                  <h3 id="predictedCategoryText" style="font-size: 1.2rem; margin-top: 3px;">
+                    Road Damage &amp; Potholes
+                  </h3>
+                  <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">
+                    Routed Department: <strong id="predictedDeptText" style="color: var(--text-white);">Public Works &amp; Roads</strong>
+                  </p>
+                </div>
+                <button type="button" id="confirmCategoryBtn" class="btn btn-primary btn-sm">
+                  <i class="fa-solid fa-check"></i> Confirm
+                </button>
+              </div>
+              <p class="demo-disclaimer">
+                <i class="fa-solid fa-circle-info" style="color: var(--accent-cyan);"></i>
+                This is an AI suggestion and can be wrong. You can change the category in the form.
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="js/geo.js"></script>
+<script src="js/report-location.js"></script>
+<script src="js/ai-detection.js"></script>
+</body>
+</html>

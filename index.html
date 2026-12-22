@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CivicFix AI — Smart Civic Issue Reporting &amp; Urban Management Platform</title>
+  <meta name="description" content="Report civic problems, track real-time municipal resolutions, and build cleaner, smarter cities with CivicFix AI." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <!-- Animated Gradient & Floating Glowing Orbs -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- Navigation Bar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon"><i class="fa-solid fa-city"></i></div>
+        <span>CivicFix <span class="text-gradient">AI</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home" class="active">Home</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#features">Features</a>
+        <a href="report-issue.html">Report Issue</a>
+        <a href="track-complaint.html">Track Status</a>
+        <a href="#about">About Us</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-glass btn-sm">Log In</a>
+        <a href="register.html" class="btn btn-primary btn-sm">Sign Up</a>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <main id="home">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="pill-badge">
+            <span class="pulse-dot"></span>
+            Next-Gen Civic Intelligence Platform
+          </div>
+          <h1 class="hero-title">
+            Building Smarter Cities, <span class="text-gradient">One Report at a Time.</span>
+          </h1>
+          <p class="hero-subtitle">
+            Report civic problems, track their progress, and help create cleaner, safer, and smarter communities with AI-powered civic management.
+          </p>
+
+          <div class="hero-cta">
+            <a href="register.html" class="btn btn-primary">
+              <span>Get Started</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            <a href="report-issue.html" class="btn btn-glass">
+              <i class="fa-solid fa-camera"></i>
+              <span>Report an Issue</span>
+            </a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-item">
+              <h3 class="counter" data-target="14820">0</h3>
+              <p>Issues Reported</p>
+            </div>
+            <div class="stat-item">
+              <h3 class="counter" data-target="13490">0</h3>
+              <p>Issues Resolved</p>
+            </div>
+            <div class="stat-item">
+              <h3 class="counter" data-target="42600">0</h3>
+              <p>Active Citizens</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Smart City Hero Visual + Floating Issue Cards -->
+        <div class="hero-visual reveal delay-2">
+          <div class="city-frame">
+            <img
+              src="https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?auto=format&fit=crop&w=1200&q=80"
+              alt="Modern smart city infrastructure at dusk"
+            />
+          </div>
+
+          <div class="floating-report card-top">
+            <div class="report-badge-icon icon-warning">
+              <i class="fa-solid fa-road-barrier"></i>
+            </div>
+            <div class="report-meta">
+              <h4>Deep Pothole — Sector 14</h4>
+              <span>AI Classified: Road Infrastructure</span>
+              <span class="status-chip chip-ai">Assigned to Public Works</span>
+            </div>
+          </div>
+
+          <div class="floating-report card-bottom">
+            <div class="report-badge-icon icon-success">
+              <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <div class="report-meta">
+              <h4>LED Streetlight Restored</h4>
+              <span>Ticket #CF-2026-841 • Green Park</span>
+              <span class="status-chip chip-resolved">Resolved in 18 hrs</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="section" id="how-it-works">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="pill-badge">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <span>Seamless 3-Step Workflow</span>
+          </div>
+          <h2 class="section-title">How <span class="text-gradient">CivicFix AI</span> Works</h2>
+          <p class="section-subtitle">
+            From citizen photo capture to municipal field resolution in three transparent, automated stages.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="glass-card step-card reveal delay-1">
+            <span class="step-number">01</span>
+            <div class="step-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+            <h3>1. Report</h3>
+            <p>
+              Upload a photo of the civic issue, pin the location, and add a brief description in under 30 seconds from any device.
+            </p>
+          </article>
+
+          <article class="glass-card step-card reveal delay-2">
+            <span class="step-number">02</span>
+            <div class="step-icon"><i class="fa-solid fa-microchip"></i></div>
+            <h3>2. AI Detection</h3>
+            <p>
+              Our intelligent triage engine analyzes visual cues to categorize the issue—potholes, waste, lighting, or leaks—and routes it automatically.
+            </p>
+          </article>
+
+          <article class="glass-card step-card reveal delay-3">
+            <span class="step-number">03</span>
+            <div class="step-icon"><i class="fa-solid fa-helmet-safety"></i></div>
+            <h3>3. Resolution</h3>
+            <p>
+              Municipal authorities assign field crews, update live progress milestones, and notify you the moment the issue is resolved.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="pill-badge">
+            <i class="fa-solid fa-layer-group"></i>
+            <span>Enterprise Civic Suite</span>
+          </div>
+          <h2 class="section-title">Built for Citizens &amp; <span class="text-gradient">Smart Municipalities</span></h2>
+          <p class="section-subtitle">
+            Everything needed to turn neighborhood observations into accountable municipal action.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <div class="glass-card feature-card reveal delay-1">
+            <div class="feature-icon"><i class="fa-solid fa-eye"></i></div>
+            <h3>AI-Powered Image Recognition</h3>
+            <p>Instant visual inspection highlights road cracks, overflowing bins, and utility hazards for rapid triage.</p>
+          </div>
+
+          <div class="glass-card feature-card reveal delay-2">
+            <div class="feature-icon"><i class="fa-solid fa-tags"></i></div>
+            <h3>Smart Issue Categorization</h3>
+            <p>Eliminates misrouted tickets by mapping every report directly to the responsible civic department.</p>
+          </div>
+
+          <div class="glass-card feature-card reveal delay-3">
+            <div class="feature-icon"><i class="fa-solid fa-timeline"></i></div>
+            <h3>Real-Time Complaint Tracking</h3>
+            <p>Follow every ticket from Submitted and Verified to Assigned, In Progress, and Resolved with live timestamps.</p>
+          </div>
+
+          <div class="glass-card feature-card reveal delay-1">
+            <div class="feature-icon"><i class="fa-solid fa-location-dot"></i></div>
+            <h3>Location-Based Reporting</h3>
+            <p>Pinpoint exact street intersections, wards, and landmarks so field engineers arrive at the right spot first time.</p>
+          </div>
+
+          <div class="glass-card feature-card reveal delay-2">
+            <div class="feature-icon"><i class="fa-solid fa-building-shield"></i></div>
+            <h3>Department Management</h3>
+            <p>Dedicated authority consoles for Roads, Sanitation, Water Supply, and Electrical Lighting teams.</p>
+          </div>
+
+          <div class="glass-card feature-card reveal delay-3">
+            <div class="feature-icon"><i class="fa-solid fa-chart-line"></i></div>
+            <h3>Analytics &amp; Insights</h3>
+            <p>Interactive ward-level heatmaps, resolution SLA metrics, and category trend charts for city planners.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Urban Infrastructure & Impact Section -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="pill-badge">
+            <i class="fa-solid fa-earth-asia"></i>
+            <span>Measurable Civic Impact</span>
+          </div>
+          <h2 class="section-title">Transforming Urban <span class="text-gradient">Infrastructure Together</span></h2>
+          <p class="section-subtitle">
+            Real-time visibility across core city services keeps streets safer, cleaner, and brighter.
+          </p>
+        </div>
+
+        <div class="showcase-grid reveal">
+          <div class="infra-card">
+            <img src="https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?auto=format&fit=crop&w=800&q=80" alt="Damaged asphalt road and pothole repair" />
+            <div class="infra-overlay">
+              <span>Roads &amp; Transit</span>
+              <h4>Pothole &amp; Surface Repair</h4>
+            </div>
+          </div>
+
+          <div class="infra-card">
+            <img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=800&q=80" alt="Urban waste management and recycling" />
+            <div class="infra-overlay">
+              <span>Sanitation</span>
+              <h4>Smart Waste Clearance</h4>
+            </div>
+          </div>
+
+          <div class="infra-card">
+            <img src="https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=800&q=80" alt="City street lighting infrastructure at night" />
+            <div class="infra-overlay">
+              <span>Electrical Grid</span>
+              <h4>Streetlight Maintenance</h4>
+            </div>
+          </div>
+
+          <div class="infra-card">
+            <img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=800&q=80" alt="Clean modern urban boulevard" />
+            <div class="infra-overlay">
+              <span>Community Spaces</span>
+              <h4>Clean &amp; Safe Neighborhoods</h4>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card impact-banner reveal">
+          <div class="impact-metric">
+            <h3 class="counter" data-target="91" data-suffix="%">0</h3>
+            <p>Resolution Success Rate</p>
+          </div>
+          <div class="impact-metric">
+            <h3 class="counter" data-target="24" data-suffix=" hrs">0</h3>
+            <p>Avg. First Response Time</p>
+          </div>
+          <div class="impact-metric">
+            <h3 class="counter" data-target="18">0</h3>
+            <p>Connected Municipal Depts</p>
+          </div>
+          <div class="impact-metric">
+            <h3 class="counter" data-target="64">0</h3>
+            <p>Smart Wards Covered</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <div class="logo-icon"><i class="fa-solid fa-city"></i></div>
+            <span>CivicFix <span class="text-gradient">AI</span></span>
+          </a>
+          <p>
+            Empowering citizens and municipal authorities with transparent, AI-assisted civic issue reporting and rapid urban resolution.
+          </p>
+          <div class="social-links">
+            <a href="#" aria-label="Twitter / X"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="report-issue.html">Report an Issue</a></li>
+            <li><a href="track-complaint.html">Track Complaint</a></li>
+            <li><a href="citizen-dashboard.html">Citizen Portal</a></li>
+            <li><a href="admin-dashboard.html">Authority Console</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#features">AI Triage Engine</a></li>
+            <li><a href="#about">City Impact Report</a></li>
+            <li><a href="login.html">Municipal Onboarding</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Civic Helpline</h4>
+          <p><i class="fa-solid fa-envelope" style="color: var(--accent-cyan); margin-right: 8px;"></i> support@civicfix.ai</p>
+          <p style="margin-top: 10px;"><i class="fa-solid fa-phone" style="color: var(--accent-cyan); margin-right: 8px;"></i> 1800-202-CIVIC (24/7)</p>
+          <p style="margin-top: 10px;"><i class="fa-solid fa-location-dot" style="color: var(--accent-cyan); margin-right: 8px;"></i> Smart City Command Center</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 CivicFix AI. All rights reserved.</span>
+        <span>Built for Smart Cities &amp; Sustainable Urban Governance.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
